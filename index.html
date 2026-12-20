@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Abdelaziz Mohamed | Backend Developer</title>
   <meta name="description" content="Backend developer and systems architect building robust, efficient, and scalable platforms for Minecraft infrastructure, APIs, Discord bots, and Java systems.">
-  <meta name="theme-color" content="#08090b">
+  <meta name="theme-color" content="#000000">
 
   <meta property="og:title" content="Abdelaziz Mohamed | Backend Developer">
   <meta property="og:description" content="Systems architect building server infrastructure, APIs, and automation that stays fast under pressure.">
@@ -13,20 +13,18 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
   <link rel="icon" type="image/x-icon" href="favicon.ico">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
 
-  <div class="noise-layer" aria-hidden="true"></div>
-
   <header class="site-header" id="site-header">
     <nav class="site-nav" aria-label="Main navigation">
       <a class="brand" href="#hero" aria-label="Abdelaziz Mohamed home">
         <span class="brand-mark" aria-hidden="true">
-          <img src="logo.png" alt="">
+          <img src="logo.png" alt="" width="30" height="30">
         </span>
         <span class="brand-copy">
           <span class="brand-name">Abdelaziz Mohamed</span>
@@ -37,7 +35,7 @@
       <div class="nav-links" id="nav-links"></div>
 
       <div class="nav-actions">
-        <a class="nav-contact" href="mailto:abdelaziz.hasaneen@merakistudios.dev">Email</a>
+        <a class="nav-pill" href="mailto:work@abdelazizmohamed.me">Contact</a>
         <button class="menu-toggle" id="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu">
           <span></span>
           <span></span>
@@ -45,184 +43,254 @@
       </div>
     </nav>
 
-    <div class="mobile-menu" id="mobile-menu" aria-hidden="true">
-      <div class="mobile-menu-inner" id="mobile-links"></div>
+    <div class="scroll-progress" aria-hidden="true">
+      <div class="scroll-progress-bar" id="scroll-progress-bar"></div>
     </div>
   </header>
 
+  <div class="mobile-menu" id="mobile-menu" aria-hidden="true">
+    <div class="mobile-menu-inner" id="mobile-links"></div>
+  </div>
+
   <main id="main">
+    <!-- ==================== HERO ==================== -->
     <section class="hero" id="hero" aria-labelledby="hero-title">
-      <div class="hero-bg" id="hero-bg" aria-hidden="true">
-        <span class="hero-glow"></span>
+      <div class="section-container hero-editorial">
+        <p class="hero-eyebrow">
+          <span class="status-dot" aria-hidden="true"></span>
+          Available for performance-focused projects
+        </p>
+
+        <h1 class="hero-title" id="hero-title">
+          Building server systems<br>
+          <span class="hero-title-subtle">that stay fast under pressure.</span>
+        </h1>
+
+        <p class="hero-lede">
+          I design backend platforms, Minecraft infrastructure, Discord automation, and Java tools with a focus on reliability, speed, and clean long-term architecture.
+        </p>
+
+        <div class="hero-actions" aria-label="Primary actions">
+          <a class="pill-btn pill-btn-primary" href="#work">Explore work</a>
+          <a class="pill-btn pill-btn-secondary" href="#contact">Start a project</a>
+        </div>
       </div>
 
-      <div class="section-container hero-layout">
-        <div class="hero-copy">
-          <p class="eyebrow">
-            <span class="status-light" aria-hidden="true"></span>
-            Available for performance-focused projects
-          </p>
-          <h1 id="hero-title">Building server systems <span class="hero-title-accent">that stay fast under pressure.</span></h1>
-          <p class="hero-lede">I design backend platforms, Minecraft infrastructure, Discord automation, and Java tools with a focus on reliability, speed, and clean long-term architecture.</p>
-
-          <div class="hero-actions" aria-label="Primary actions">
-            <a class="button button-primary" href="#work">Explore work</a>
-            <a class="button button-secondary" href="#contact">Start a project</a>
-          </div>
-
-          <div class="hero-stats" id="hero-stats" aria-label="Highlights"></div>
-        </div>
-
-        <aside class="console-panel" aria-label="Live system status panel">
-          <div class="console-head">
-            <div class="console-dots" aria-hidden="true">
-              <span></span><span></span><span></span>
+      <!-- Scroll-scrubbed 3D perspective showcase -->
+      <div class="section-container hero-stage-wrap" data-showcase-trigger>
+        <div
+          class="hero-showcase"
+          data-scroll-rotate-showcase
+          data-rotate-x="14"
+          data-rotate-x-end="-5"
+          data-rotate-y="-2"
+          data-rotate-y-end="2"
+          data-rotate-z="-0.5"
+          data-rotate-z-end="0.5"
+          data-scale-start="0.93"
+          data-scale-peak="1"
+          data-parallax-y="26"
+        >
+          <aside class="console-window bento-card" aria-label="Live system status panel">
+            <div class="console-chrome">
+              <div class="console-lights" aria-hidden="true">
+                <span></span><span></span><span></span>
+              </div>
+              <span class="console-caption">system.status — abdelaziz@meraki</span>
+              <span class="console-live">
+                <span class="status-dot" aria-hidden="true"></span>
+                Live
+              </span>
             </div>
-            <span class="console-title">system.status</span>
-            <span class="console-live"><span class="console-live-dot"></span>live</span>
-          </div>
-          <pre class="console-body"><code id="terminal-lines"></code><span class="console-cursor" aria-hidden="true"></span></pre>
-          <div class="console-grid" id="identity-metrics"></div>
-        </aside>
+
+            <div class="console-split" data-showcase-depth>
+              <div class="console-terminal">
+                <pre class="console-body"><code id="terminal-lines"></code><span class="console-cursor" aria-hidden="true"></span></pre>
+              </div>
+              <div class="console-metrics" id="identity-metrics" aria-label="Core engineering focus"></div>
+            </div>
+          </aside>
+        </div>
+
+        <div class="hero-stats-bento" id="hero-stats" aria-label="Highlights" data-bento-reveal></div>
       </div>
 
-      <div class="section-container">
-        <div class="ticker" aria-label="Core technologies">
-          <div class="ticker-track" id="ticker-track"></div>
-        </div>
+      <div class="ticker-band" aria-label="Core technologies">
+        <div class="ticker-track" id="ticker-track"></div>
       </div>
     </section>
 
-    <section class="section setups-section" id="server-setups" aria-labelledby="setups-title">
+    <!-- ==================== STICKY SCROLLYTELLING: SERVER SETUPS ==================== -->
+    <section class="section section-elevated setups-section" id="server-setups" aria-labelledby="setups-title">
       <div class="section-container">
-        <div class="section-heading reveal">
-          <p class="section-kicker">Minecraft Server Setups</p>
-          <div>
-            <h2 id="setups-title">Launch-ready server experiences, built to scale.</h2>
-            <p>Complete Minecraft setups that combine custom gameplay systems, polished player flows, and infrastructure decisions that help owners launch with confidence.</p>
-          </div>
-        </div>
+        <header class="section-header section-header-centered" data-editorial-reveal>
+          <p class="section-eyebrow">Minecraft Server Setups</p>
+          <h2 class="section-title" id="setups-title">Launch-ready server experiences, built to scale.</h2>
+          <p class="section-subtitle">
+            Complete Minecraft setups that combine custom gameplay systems, polished player flows, and infrastructure decisions that help owners launch with confidence.
+          </p>
+        </header>
 
-        <div class="setups-list" id="server-setups-container"></div>
+        <div id="server-setups-container"></div>
       </div>
     </section>
 
+    <!-- ==================== BENTO: DISCORD SETUPS ==================== -->
     <section class="section discord-section" id="discord-setups" aria-labelledby="discord-title">
       <div class="section-container">
-        <div class="section-heading reveal">
-          <p class="section-kicker">Discord Setups</p>
-          <div>
-            <h2 id="discord-title">Bot-supported communities that stay organized.</h2>
-            <p>Discord servers where custom bots and automation helped power the operational side of the community: onboarding, game-adjacent workflows, moderation support, and smoother member experiences.</p>
-          </div>
-        </div>
+        <header class="section-header" data-editorial-reveal>
+          <p class="section-eyebrow">Discord Setups</p>
+          <h2 class="section-title" id="discord-title">Bot-supported communities that stay organized.</h2>
+          <p class="section-subtitle">
+            Discord servers where custom bots and automation helped power the operational side of the community: onboarding, game-adjacent workflows, moderation support, and smoother member experiences.
+          </p>
+        </header>
 
-        <div class="discord-grid" id="discord-setups-container"></div>
+        <div class="discord-bento" id="discord-setups-container" data-bento-reveal></div>
       </div>
     </section>
 
-    <section class="section" id="work" aria-labelledby="work-title">
+    <!-- ==================== STICKY SHOWCASE: SELECTED WORK ==================== -->
+    <section class="section section-elevated work-section" id="work" aria-labelledby="work-title">
       <div class="section-container">
-        <div class="section-heading reveal">
-          <p class="section-kicker">Selected work</p>
-          <div>
-            <h2 id="work-title">Systems, tools, and game infrastructure.</h2>
-            <p>Each project is built around practical outcomes: lower idle costs, cleaner persistence, safer communities, faster gameplay systems, or better automation.</p>
-          </div>
+        <header class="section-header section-header-centered" data-editorial-reveal>
+          <p class="section-eyebrow">Selected Work</p>
+          <h2 class="section-title" id="work-title">Systems, tools, and game infrastructure.</h2>
+          <p class="section-subtitle">
+            Each project is built around practical outcomes: lower idle costs, cleaner persistence, safer communities, faster gameplay systems, or better automation.
+          </p>
+        </header>
+
+        <div class="work-toolbar">
+          <div class="filter-bar" id="project-filters" role="toolbar" aria-label="Filter projects"></div>
+          <span class="work-count mono-tag" id="work-count" aria-live="polite">12 systems</span>
         </div>
 
-        <div class="filter-bar reveal d1" id="project-filters" aria-label="Filter projects"></div>
-        <div class="project-grid" id="projects-container" aria-live="polite"></div>
+        <div class="work-stage-host" id="projects-container" aria-live="polite"></div>
       </div>
     </section>
 
-    <section class="section section-muted" id="capabilities" aria-labelledby="capabilities-title">
+    <!-- ==================== BENTO: CAPABILITIES ==================== -->
+    <section class="section capabilities-section" id="capabilities" aria-labelledby="capabilities-title">
       <div class="section-container">
-        <div class="section-heading reveal">
-          <p class="section-kicker">Capabilities</p>
-          <div>
-            <h2 id="capabilities-title">A focused stack for scalable products.</h2>
-            <p>From the first architecture decision to production tuning, the work stays direct, measurable, and maintainable.</p>
-          </div>
-        </div>
+        <header class="section-header section-header-centered" data-editorial-reveal>
+          <p class="section-eyebrow">Capabilities</p>
+          <h2 class="section-title" id="capabilities-title">A focused stack for scalable products.</h2>
+          <p class="section-subtitle">
+            From the first architecture decision to production tuning, the work stays direct, measurable, and maintainable.
+          </p>
+        </header>
 
-        <div class="capability-grid" id="capability-grid"></div>
+        <div class="capabilities-bento" id="capability-grid" data-bento-reveal></div>
       </div>
     </section>
 
-    <section class="section" id="about" aria-labelledby="about-title">
-      <div class="section-container about-layout">
-        <div class="about-copy reveal">
-          <p class="section-kicker">About</p>
-          <h2 id="about-title">Clean backend engineering with a builder's mindset.</h2>
-          <p>My name is Abdelaziz Mohamed, an experienced developer at Meraki Studios. I build robust, efficient, and scalable solutions - from Minecraft server optimization to complex backend systems.</p>
-          <p>My favorite work sits where performance, developer experience, and product usefulness meet. The goal is not just to ship code, but to leave behind systems that are easy to operate and ready to grow.</p>
-        </div>
-
-        <div class="experience-panel reveal d2">
-          <div class="panel-head">
-            <p class="mono-label">Operating style</p>
-            <span>2026</span>
-          </div>
-          <div class="experience-list" id="experience-list"></div>
-        </div>
-      </div>
-    </section>
-
-    <section class="section section-compact" id="stack" aria-labelledby="stack-title">
+    <!-- ==================== SCROLL-LINKED TEXT REVEAL: ABOUT ==================== -->
+    <section class="section section-elevated about-section" id="about" aria-labelledby="about-title">
       <div class="section-container">
-        <div class="section-heading reveal">
-          <p class="section-kicker">Stack</p>
-          <div>
-            <h2 id="stack-title">Technologies I reach for often.</h2>
-            <p>The stack is intentionally practical: proven tools, simple integration paths, and enough flexibility for unusual server-side problems.</p>
-          </div>
+        <div class="manifesto-block">
+          <p class="section-eyebrow" data-editorial-reveal>About</p>
+          <h2 class="manifesto-headline" id="about-title" data-scroll-text-reveal>
+            Clean backend engineering with a builder's mindset.
+          </h2>
+          <p class="manifesto-lead" data-scroll-text-reveal>
+            My name is Abdelaziz Mohamed, an experienced developer at Meraki Studios. I build robust, efficient, and scalable solutions — from Minecraft server optimization to complex backend systems.
+          </p>
+          <p class="manifesto-secondary" data-editorial-reveal>
+            My favorite work sits where performance, developer experience, and product usefulness meet. The goal is not just to ship code, but to leave behind systems that are easy to operate and ready to grow.
+          </p>
         </div>
 
-        <div class="skill-groups" id="skills-grid"></div>
+        <div class="operating-header" data-editorial-reveal>
+          <span class="mono-tag">Operating style</span>
+          <span class="mono-tag mono-tag-muted">4 Principles</span>
+        </div>
+        <div class="experience-bento" id="experience-list" data-bento-reveal></div>
       </div>
     </section>
 
-    <section class="section testimonials-section" id="testimonials" aria-labelledby="testimonials-title">
+    <!-- ==================== BENTO: STACK ==================== -->
+    <section class="section stack-section" id="stack" aria-labelledby="stack-title">
       <div class="section-container">
-        <div class="section-heading reveal">
-          <p class="section-kicker">Client signal</p>
-          <div>
-            <h2 id="testimonials-title">What teams say after launch.</h2>
-            <p>Notes from server owners, studio leads, and collaborators after a setup, plugin, or system shipped.</p>
-          </div>
-        </div>
+        <header class="section-header" data-editorial-reveal>
+          <p class="section-eyebrow">Stack</p>
+          <h2 class="section-title" id="stack-title">Technologies I reach for often.</h2>
+          <p class="section-subtitle">
+            The stack is intentionally practical: proven tools, simple integration paths, and enough flexibility for unusual server-side problems.
+          </p>
+        </header>
 
-        <div class="testimonial-shell reveal d1">
-          <div class="testimonial-viewport" id="testimonial-viewport">
-            <div class="testimonial-track" id="testimonial-track"></div>
+        <div class="stack-bento" id="skills-grid" data-bento-reveal></div>
+      </div>
+    </section>
+
+    <!-- ==================== CLIENT SIGNAL: TESTIMONIALS ==================== -->
+    <section class="section section-elevated testimonials-section" id="testimonials" aria-labelledby="testimonials-title">
+      <div class="section-container">
+        <header class="section-header section-header-centered" data-editorial-reveal>
+          <p class="section-eyebrow">Client Signal</p>
+          <h2 class="section-title" id="testimonials-title">What teams say after launch.</h2>
+          <p class="section-subtitle">
+            Notes from server owners, studio leads, and collaborators after a setup, plugin, or system shipped.
+          </p>
+        </header>
+
+        <div
+          class="testimonial-shell"
+          data-showcase-trigger
+        >
+          <div
+            data-scroll-rotate-showcase
+            data-rotate-x="6"
+            data-rotate-x-end="-2"
+            data-rotate-y="0"
+            data-rotate-y-end="0"
+            data-rotate-z="0"
+            data-rotate-z-end="0"
+            data-scale-start="0.97"
+            data-scale-peak="1"
+            data-parallax-y="14"
+          >
+            <div class="testimonial-viewport" id="testimonial-viewport">
+              <div class="testimonial-track" id="testimonial-track"></div>
+            </div>
           </div>
 
           <div class="testimonial-controls" aria-label="Testimonial navigation">
             <button class="testimonial-arrow" id="testimonial-prev" type="button" aria-label="Previous review">
-              <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+                <path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
             </button>
             <div class="testimonial-dots" id="testimonial-dots" role="tablist" aria-label="Select review"></div>
             <button class="testimonial-arrow" id="testimonial-next" type="button" aria-label="Next review">
-              <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+                <path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
             </button>
           </div>
         </div>
       </div>
     </section>
 
-    <section class="contact-section" id="contact" aria-labelledby="contact-title">
-      <div class="section-container contact-layout reveal">
-        <div>
-          <p class="section-kicker">Contact</p>
-          <h2 id="contact-title">Have a system that needs to be faster, cleaner, or easier to run?</h2>
-        </div>
-        <div class="contact-card">
-          <p>Tell me what you are building and where the current bottleneck is. I can help turn the idea into a reliable backend plan or implementation.</p>
+    <!-- ==================== CONTACT ==================== -->
+    <section class="section contact-section" id="contact" aria-labelledby="contact-title">
+      <div class="section-container">
+        <div class="contact-bento bento-card" data-editorial-reveal>
+          <p class="section-eyebrow">Contact</p>
+          <h2 class="contact-title" id="contact-title">
+            Have a system that needs to be faster, cleaner, or easier to run?
+          </h2>
+          <p class="contact-lede">
+            Tell me what you are building and where the current bottleneck is. I can help turn the idea into a reliable backend plan or implementation.
+          </p>
           <div class="contact-actions">
-            <a class="button button-primary" href="mailto:work@abdelazizmohamed.me">Send email</a>
-            <a class="button button-invert" href="https://github.com/Abdelaziz1586" target="_blank" rel="noopener">GitHub</a>
+            <a class="pill-btn pill-btn-primary" href="mailto:work@abdelazizmohamed.me">Send email</a>
+            <a class="pill-btn pill-btn-secondary" href="https://github.com/Abdelaziz1586" target="_blank" rel="noopener">GitHub</a>
           </div>
+          <p class="contact-direct">
+            Direct: <a href="mailto:work@abdelazizmohamed.me">work@abdelazizmohamed.me</a>
+          </p>
         </div>
       </div>
     </section>
@@ -231,10 +299,23 @@
   <footer class="site-footer">
     <div class="section-container footer-inner">
       <p>&copy; <span id="current-year">2026</span> Abdelaziz Mohamed. Built for clarity and speed.</p>
-      <a href="#hero">Back to top</a>
+      <a class="footer-top" href="#hero">Back to top</a>
     </div>
   </footer>
 
-  <script src="script.js"></script>
+  <!-- Lightbox modal for inspecting setup screenshots at full resolution -->
+  <dialog class="lightbox" id="image-lightbox" aria-label="Screenshot preview">
+    <div class="lightbox-frame">
+      <button class="lightbox-close" id="lightbox-close" type="button" aria-label="Close preview">&times;</button>
+      <img id="lightbox-img" src="" alt="" width="1366" height="768">
+      <p class="lightbox-caption" id="lightbox-caption"></p>
+    </div>
+  </dialog>
+
+  <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/ScrollTrigger.min.js"></script>
+  <script defer src="js/data.js"></script>
+  <script defer src="js/scroll-components.js"></script>
+  <script defer src="script.js"></script>
 </body>
 </html>
