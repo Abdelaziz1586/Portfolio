@@ -241,6 +241,7 @@
                     alt="${escapeHtml(img.alt)}"
                     width="1366"
                     height="768"
+                    decoding="async"
                     loading="${idx === 0 ? "eager" : "lazy"}"
                   >
                 `
@@ -471,7 +472,7 @@
     if (visual.kind === "media") {
       return `
         <div class="work-slide work-slide-media${activeClass}" data-work-slide="${idx}">
-          <img src="${escapeHtml(visual.image)}" alt="${escapeHtml(visual.imageAlt || project.title)}" width="1280" height="720" loading="${idx === 0 ? "eager" : "lazy"}">
+          <img src="${escapeHtml(visual.image)}" alt="${escapeHtml(visual.imageAlt || project.title)}" width="1280" height="720" decoding="async" loading="eager">
         </div>
       `;
     }
@@ -479,7 +480,7 @@
     if (visual.kind === "banner") {
       return `
         <div class="work-slide work-slide-banner${activeClass}" data-work-slide="${idx}">
-          <img src="${escapeHtml(visual.image)}" alt="${escapeHtml(visual.imageAlt || project.title)}" width="1280" height="796" loading="lazy">
+          <img src="${escapeHtml(visual.image)}" alt="${escapeHtml(visual.imageAlt || project.title)}" width="1280" height="796" decoding="async" loading="eager">
           <div class="work-slide-pills">
             ${(visual.pills || []).map((p) => `<span class="work-slide-pill">${escapeHtml(p)}</span>`).join("")}
           </div>
@@ -491,7 +492,7 @@
       return `
         <div class="work-slide work-slide-brand-code${activeClass}" data-work-slide="${idx}">
           <div class="work-brand-pane">
-            <img src="${escapeHtml(visual.image)}" alt="${escapeHtml(visual.imageAlt || project.title)}" width="168" height="168" loading="eager">
+            <img src="${escapeHtml(visual.image)}" alt="${escapeHtml(visual.imageAlt || project.title)}" width="168" height="168" decoding="async" loading="eager">
             <div class="work-slide-pills">
               ${(visual.pills || []).map((p) => `<span class="work-slide-pill">${escapeHtml(p)}</span>`).join("")}
             </div>
@@ -1054,6 +1055,35 @@
     if (yearEl) yearEl.textContent = String(new Date().getFullYear());
   }
 
+  function predecodeStageImages(sectionSelector) {
+    const section = document.querySelector(sectionSelector);
+    if (!section) return;
+
+    const decodeAll = () => {
+      section.querySelectorAll(".stage-slide-img, .work-slide img").forEach((img) => {
+        img.loading = "eager";
+        if (typeof img.decode === "function") {
+          img.decode().catch(() => {});
+        }
+      });
+    };
+
+    if ("IntersectionObserver" in window) {
+      const observer = new IntersectionObserver(
+        (entries) => {
+          if (entries.some((entry) => entry.isIntersecting)) {
+            decodeAll();
+            observer.disconnect();
+          }
+        },
+        { rootMargin: "800px 0px" }
+      );
+      observer.observe(section);
+    } else {
+      decodeAll();
+    }
+  }
+
   function initScrollChoreography() {
     registerMotionEngine();
 
@@ -1074,10 +1104,24 @@
 
     initWorkStickyStage();
 
+    predecodeStageImages("#server-setups");
+    predecodeStageImages("#work");
+
     new ScrollTextReveal("[data-scroll-text-reveal]").init();
     BentoCard.bindInteractive(document);
     BentoCard.initScrollDepth();
     EditorialReveal.init();
+
+    const refreshTriggers = () => {
+      if (typeof window.ScrollTrigger !== "undefined") {
+        window.ScrollTrigger.refresh();
+      }
+    };
+
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(refreshTriggers);
+    }
+    window.addEventListener("load", refreshTriggers, { once: true });
   }
 
   document.addEventListener("DOMContentLoaded", () => {

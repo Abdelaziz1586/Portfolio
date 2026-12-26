@@ -961,7 +961,6 @@ ul {
 .stage-visual-col {
   position: sticky;
   top: 88px;
-  perspective: 1500px;
 }
 
 .stage-tilt-wrapper {
@@ -986,6 +985,7 @@ ul {
   overflow: hidden;
   background: #060608;
   border: 1px solid var(--hairline);
+  contain: layout paint style;
 }
 
 .stage-slide-img {
@@ -995,17 +995,17 @@ ul {
   height: 100%;
   object-fit: cover;
   opacity: 0;
-  transform: scale(1.035);
+  transform: translate3d(0, 0, 0) scale(1.02);
   pointer-events: none;
   transition:
-    opacity 0.55s var(--ease-apple),
-    transform 0.75s var(--ease-out-expo);
-  will-change: opacity, transform;
+    opacity 0.28s var(--ease-apple),
+    transform 0.38s var(--ease-out-expo);
 }
 
 .stage-slide-img.is-active {
   opacity: 1;
-  transform: scale(1);
+  transform: translate3d(0, 0, 0) scale(1);
+  will-change: opacity, transform;
 }
 
 .stage-overlay-bar {
@@ -1020,10 +1020,8 @@ ul {
   gap: 0.75rem;
   padding: 0.55rem 0.85rem;
   border-radius: 999px;
-  background: rgba(10, 10, 12, 0.76);
-  backdrop-filter: blur(14px) saturate(160%);
-  -webkit-backdrop-filter: blur(14px) saturate(160%);
-  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(10, 10, 14, 0.88);
+  border: 1px solid rgba(255, 255, 255, 0.14);
 }
 
 .stage-caption-group {
@@ -1414,18 +1412,18 @@ ul {
   position: absolute;
   inset: 0;
   opacity: 0;
-  transform: scale(1.028);
+  transform: translate3d(0, 0, 0) scale(1.02);
   pointer-events: none;
   transition:
-    opacity 0.5s var(--ease-apple),
-    transform 0.7s var(--ease-out-expo);
-  will-change: opacity, transform;
+    opacity 0.28s var(--ease-apple),
+    transform 0.38s var(--ease-out-expo);
   background: radial-gradient(110% 100% at 50% 0%, #17171d 0%, #09090c 72%);
 }
 
 .work-slide.is-active {
   opacity: 1;
-  transform: scale(1);
+  transform: translate3d(0, 0, 0) scale(1);
+  will-change: opacity, transform;
 }
 
 /* Variant 1: Full-bleed video / screenshot media */

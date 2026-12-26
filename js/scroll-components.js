@@ -144,7 +144,7 @@
               trigger: triggerEl,
               start: "top 92%",
               end: "bottom 15%",
-              scrub: 0.75,
+              scrub: 0.2,
             },
           });
 
@@ -191,7 +191,7 @@
                   trigger: triggerEl,
                   start: "top bottom",
                   end: "bottom top",
-                  scrub: 0.85,
+                  scrub: 0.2,
                 },
               }
             );
@@ -212,30 +212,42 @@
       this.root = document.querySelector(containerSelector);
       this.onChapterChange = options.onChapterChange || (() => {});
       this.syncThumbToChapter = Boolean(options.syncThumbToChapter);
-      this.activeIndex = 0;
+      this.activeIndex = -1;
       this.manualLock = false;
+      this.manualLockMode = null;
+      this.lockedScrollY = 0;
       this.manualLockTimer = null;
       this.triggers = [];
       this.tweens = [];
-      this.observer = null;
+      this.rafId = null;
+      this.cleanupFns = [];
+    }
+
+    clearManualLock() {
+      this.manualLock = false;
+      this.manualLockMode = null;
+      window.clearTimeout(this.manualLockTimer);
+      this.manualLockTimer = null;
     }
 
     destroy() {
-      window.clearTimeout(this.manualLockTimer);
+      this.clearManualLock();
+      if (this.rafId !== null) {
+        cancelAnimationFrame(this.rafId);
+        this.rafId = null;
+      }
+      this.cleanupFns.forEach((fn) => fn());
+      this.cleanupFns = [];
       this.triggers.forEach((tr) => tr.kill());
       this.tweens.forEach((tw) => tw.kill());
       this.triggers = [];
       this.tweens = [];
-      if (this.observer) {
-        this.observer.disconnect();
-        this.observer = null;
-      }
     }
 
     init() {
       if (!this.root) return;
 
-      const stageFrame = this.root.querySelector("[data-sticky-frame]");
+      const visualCol = this.root.querySelector(".stage-visual-col");
       const stageInner = this.root.querySelector("[data-sticky-tilt]");
       const chapters = Array.from(this.root.querySelectorAll("[data-stage-chapter]"));
       const progressFill = this.root.querySelector("[data-stage-progress]");
@@ -243,14 +255,66 @@
 
       if (!chapters.length) return;
 
-      const activateChapter = (index, fromUserClick = false) => {
-        if (fromUserClick) {
-          this.manualLock = true;
-          window.clearTimeout(this.manualLockTimer);
-          this.manualLockTimer = window.setTimeout(() => {
-            this.manualLock = false;
-          }, 1800);
+      const getFocalY = () => {
+        if (!MOBILE_QUERY.matches && visualCol) {
+          const colRect = visualCol.getBoundingClientRect();
+          if (colRect.height > 0) {
+            return colRect.top + colRect.height * 0.48;
+          }
         }
+        return window.innerHeight * 0.42;
+      };
+
+      const findAlignedChapterIndex = () => {
+        const focalY = getFocalY();
+        let bestIdx = 0;
+        let bestDist = Infinity;
+
+        for (let i = 0; i < chapters.length; i += 1) {
+          const rect = chapters[i].getBoundingClientRect();
+          let dist = 0;
+          if (focalY < rect.top) {
+            dist = rect.top - focalY;
+          } else if (focalY > rect.bottom) {
+            dist = focalY - rect.bottom;
+          }
+          if (dist === 0) return i;
+          if (dist < bestDist) {
+            bestDist = dist;
+            bestIdx = i;
+          }
+        }
+
+        return bestIdx;
+      };
+
+      const setManualHold = () => {
+        window.clearTimeout(this.manualLockTimer);
+        this.manualLock = true;
+        this.manualLockMode = "hold";
+        this.lockedScrollY = window.scrollY;
+      };
+
+      const setManualJump = () => {
+        window.clearTimeout(this.manualLockTimer);
+        this.manualLock = true;
+        this.manualLockMode = "jump";
+        this.manualLockTimer = window.setTimeout(() => {
+          this.clearManualLock();
+          syncFromScroll();
+        }, 900);
+      };
+
+      const activateChapter = (index, fromUserClick = false, lockMode = null) => {
+        if (fromUserClick) {
+          if (lockMode === "jump") {
+            setManualJump();
+          } else if (lockMode === "hold") {
+            setManualHold();
+          }
+        }
+
+        if (!fromUserClick && index === this.activeIndex) return;
 
         this.activeIndex = index;
         chapters.forEach((chapter, idx) => {
@@ -259,11 +323,45 @@
         this.onChapterChange(index, fromUserClick, false);
       };
 
+      const syncFromScroll = () => {
+        this.rafId = null;
+
+        if (this.manualLock) {
+          if (this.manualLockMode === "hold") {
+            if (Math.abs(window.scrollY - this.lockedScrollY) > 48) {
+              this.clearManualLock();
+            } else {
+              return;
+            }
+          } else {
+            return;
+          }
+        }
+
+        const nextIdx = findAlignedChapterIndex();
+        if (nextIdx !== this.activeIndex) {
+          activateChapter(nextIdx, false);
+        }
+      };
+
+      const requestSync = () => {
+        if (this.rafId === null) {
+          this.rafId = requestAnimationFrame(syncFromScroll);
+        }
+      };
+
+      const onUserScrollIntent = () => {
+        if (this.manualLock && this.manualLockMode === "jump") {
+          this.clearManualLock();
+          requestSync();
+        }
+      };
+
       // Allow clicking chapter cards directly to focus their view
       chapters.forEach((chapter, idx) => {
         chapter.addEventListener("click", (event) => {
           if (event.target.closest("a")) return;
-          activateChapter(idx, true);
+          activateChapter(idx, true, "hold");
         });
       });
 
@@ -272,24 +370,39 @@
         btn.addEventListener("click", () => {
           const itemIndex = Number(btn.dataset.stageThumb);
           if (this.syncThumbToChapter) {
-            activateChapter(itemIndex, true);
             const targetChapter = chapters[itemIndex];
             if (targetChapter && !MOBILE_QUERY.matches) {
-              targetChapter.scrollIntoView({ behavior: "smooth", block: "center" });
+              activateChapter(itemIndex, true, "jump");
+              const targetRect = targetChapter.getBoundingClientRect();
+              const targetCenter = targetRect.top + targetRect.height * 0.5;
+              const desiredCenter = getFocalY();
+              window.scrollTo({
+                top: Math.max(0, window.scrollY + (targetCenter - desiredCenter)),
+                behavior: prefersReducedMotion() ? "auto" : "smooth",
+              });
+            } else {
+              activateChapter(itemIndex, true, "hold");
             }
           } else {
-            this.manualLock = true;
-            window.clearTimeout(this.manualLockTimer);
-            this.manualLockTimer = window.setTimeout(() => {
-              this.manualLock = false;
-            }, 2600);
+            setManualHold();
             this.onChapterChange(itemIndex, true, true);
           }
         });
       });
 
-      // Initial active state (briefly lock so initial ScrollTrigger.refresh doesn't override)
-      activateChapter(0, true);
+      window.addEventListener("scroll", requestSync, { passive: true });
+      window.addEventListener("resize", requestSync, { passive: true });
+      window.addEventListener("wheel", onUserScrollIntent, { passive: true });
+      window.addEventListener("touchstart", onUserScrollIntent, { passive: true });
+      this.cleanupFns.push(() => {
+        window.removeEventListener("scroll", requestSync);
+        window.removeEventListener("resize", requestSync);
+        window.removeEventListener("wheel", onUserScrollIntent);
+        window.removeEventListener("touchstart", onUserScrollIntent);
+      });
+
+      // Immediately sync active chapter to current scroll position
+      syncFromScroll();
 
       if (prefersReducedMotion()) {
         chapters.forEach((ch) => ch.classList.add("is-visible"));
@@ -320,7 +433,7 @@
                 trigger: this.root,
                 start: "top 75%",
                 end: "bottom 25%",
-                scrub: 0.85,
+                scrub: 0.15,
               },
             }
           );
@@ -340,53 +453,13 @@
                 trigger: this.root,
                 start: "top 30%",
                 end: "bottom 70%",
-                scrub: 0.5,
+                scrub: true,
               },
             }
           );
           this.tweens.push(railTween);
           if (railTween.scrollTrigger) this.triggers.push(railTween.scrollTrigger);
         }
-
-        // Chapter triggers swap the pinned showcase visual cleanly
-        chapters.forEach((chapter, idx) => {
-          const tr = global.ScrollTrigger.create({
-            trigger: chapter,
-            start: isMobile ? "top 68%" : "top 52%",
-            end: isMobile ? "bottom 35%" : "bottom 42%",
-            onEnter: () => {
-              if (!this.manualLock) activateChapter(idx, false);
-            },
-            onEnterBack: () => {
-              if (!this.manualLock) activateChapter(idx, false);
-            },
-          });
-          this.triggers.push(tr);
-        });
-      } else if ("IntersectionObserver" in window) {
-        this.observer = new IntersectionObserver(
-          (entries) => {
-            entries.forEach((entry) => {
-              if (entry.isIntersecting && !this.manualLock) {
-                const idx = chapters.indexOf(entry.target);
-                if (idx >= 0) activateChapter(idx, false);
-              }
-            });
-          },
-          { rootMargin: "-35% 0px -45% 0px", threshold: 0.05 }
-        );
-        chapters.forEach((ch) => this.observer.observe(ch));
-      }
-
-      // Gentle subtle tilt on pointer hover inside stage frame (desktop only)
-      if (stageFrame && !isMobile) {
-        stageFrame.addEventListener("mousemove", (event) => {
-          const rect = stageFrame.getBoundingClientRect();
-          const x = (event.clientX - rect.left) / rect.width;
-          const y = (event.clientY - rect.top) / rect.height;
-          stageFrame.style.setProperty("--mx", `${(x * 100).toFixed(1)}%`);
-          stageFrame.style.setProperty("--my", `${(y * 100).toFixed(1)}%`);
-        });
       }
     }
   }
@@ -424,7 +497,7 @@
                 trigger: el,
                 start: "top 84%",
                 end: "bottom 46%",
-                scrub: 0.65,
+                scrub: 0.2,
               },
             }
           );
